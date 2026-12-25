@@ -1,0 +1,48 @@
+/* Text enters in reading order as each section comes into view. */
+.hero h1{font-size:clamp(42px,7vw,100px);line-height:1.08;letter-spacing:-.055em;padding:.035em .08em .06em 0}
+.hero h1 span{display:inline-block;line-height:1.12;padding:.025em .075em .075em .015em;margin-left:-.015em;letter-spacing:-.055em}
+.hero-copy{min-width:0}
+@media(max-width:700px){.hero h1{font-size:clamp(38px,13vw,78px)}}
+.text-await:not(.word-heading){opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.text-await.text-in:not(.word-heading){opacity:1;transform:translateY(0)}
+.word-heading .motion-word{display:inline-block;opacity:0;transform:translateY(.28em);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.75,.2,1);transition-delay:var(--word-delay,0ms)}
+.word-heading.text-in .motion-word{opacity:1;transform:translateY(0)}
+.portrait-stage .portrait-panel{
+  transform:translate(var(--shift-x),var(--shift-y));
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease;
+}
+.portrait-panel img{
+  transform-origin:50% 35%;
+  animation:portrait-breathe 8s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.portrait-panel:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(110deg,transparent 30%,#ffffff0c 48%,transparent 65%);
+  background-size:230% 100%;animation:portrait-light 9s ease-in-out infinite;
+}
+.portrait-stage:hover .portrait-panel{box-shadow:0 24px 60px #0008,0 0 48px #56b6e53b}
+@keyframes portrait-breathe{from{transform:scale(1.015)}to{transform:scale(1.075) translateY(-.4%)}}
+@keyframes portrait-light{0%,20%{background-position:150% 0;opacity:0}35%{opacity:1}60%,100%{background-position:-120% 0;opacity:0}}
+.venture-logo-tile{
+  position:relative;z-index:1;width:min(210px,70%);padding:8px;
+  border-radius:20px;background:#f8f8f8;border:1px solid #e8d7a7;
+  box-shadow:0 14px 34px #0006,0 0 30px #d49a2630;
+  animation:logo-float 5s ease-in-out infinite;
+}
+.venture-logo-tile img{display:block;width:100%;height:auto;border-radius:12px}
+.venture-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.venture-logo-tile{width:min(185px,65%)}
+.venture-art-label{position:relative;bottom:auto;letter-spacing:.02em;font-size:13px;text-align:center}
+.education{margin-right:8px;margin-bottom:5px}
+.venture-card{background:radial-gradient(ellipse at 85% 30%,#303647,transparent 58%),#121e27}
+.venture-ring{border-color:#d8aa5145}
+.venture-art-label{color:#cbbd9d}
+.founder-link{color:#e8c67e;border-color:#685332;background:#292217}
+.founder-link:hover{background:#392d1a}
+.venture .primary{background:linear-gradient(120deg,#f1d18a,#d6a74b);border-color:#dfb75f;color:#261b09;box-shadow:0 8px 26px #d6a74b25}
+.venture .primary:hover{background:linear-gradient(120deg,#ffe0a0,#e2b85c)}
+@media(prefers-reduced-motion:reduce){
+  .text-await:not(.word-heading),.word-heading .motion-word{opacity:1;transform:none;transition:none}
+  .portrait-panel img,.portrait-panel:after,.venture-logo-tile{animation:none;will-change:auto}
+}
